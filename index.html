@@ -275,5 +275,46 @@ var oldRender=renderMore;renderMore=function(){oldRender();bindSet()};
 renderMore();bindSet();decorate();
 })();
 </script>
+<style id="vishThemeSkin">
+:root{--bg:#0b1026;--bg2:#191540;--panel:rgba(23,25,58,.8);--line:rgba(200,180,255,.26);--gold:#ffd77a;--red:#ff7aa2;--green:#7fe3b0;--ice:#c9d4ff;--text:#f6f0ff;--mute:#a5a8cf}
+body{background:radial-gradient(ellipse at 8% -10%,rgba(127,227,176,.16),transparent 45%),radial-gradient(ellipse at 92% 5%,rgba(255,122,162,.15),transparent 42%),radial-gradient(ellipse at 50% 110%,rgba(201,212,255,.12),transparent 50%),linear-gradient(160deg,var(--bg),var(--bg2))!important}
+.logo{background:linear-gradient(90deg,#ffd77a,#7fe3b0,#ff7aa2,#ffd77a)!important}
+.btn{background:linear-gradient(90deg,#7fe3b0,#ffd77a)!important;color:#10132b!important;box-shadow:0 8px 24px rgba(127,227,176,.22)}
+.btn.alt,.chip,.mini,.moreBtn.alt{background:rgba(23,25,58,.85)!important;border-color:var(--line)!important;color:var(--ice)!important}
+.chip.on,.moreTab.on{background:var(--gold)!important;color:#10132b!important;border-color:transparent!important}
+.card,.stat,.panel,.mcard,#moreCard,.cd{background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important}
+.card h3,.mcard h2,#moreCard h3,.panel h2{color:var(--text)!important}
+.price,.stat b,.cd b,.moreBox b,.cat-title{color:var(--gold)!important}
+.mut,.small,.hero p,.panel p{color:var(--mute)!important}
+.ul-inp,.moreInp,.select,input,textarea{background:rgba(10,14,34,.85)!important;border-color:var(--line)!important;color:var(--text)!important}
+#toast,#xToast{background:rgba(20,22,52,.97)!important;border-color:var(--gold)!important;color:var(--text)!important}
+.garland{background:linear-gradient(90deg,#ff7aa2,#ffd77a,#7fe3b0,#c9d4ff,#ff7aa2)!important}
+#themeBtn{position:fixed;left:16px;bottom:16px;z-index:86;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(20,24,54,.92);color:var(--gold);font:800 13px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+body.snow{--bg:#eaf4ff;--bg2:#cfe3f7;--panel:rgba(255,255,255,.9);--line:rgba(40,90,150,.24);--gold:#a86b00;--red:#d8455f;--green:#1a8f5a;--ice:#245b8a;--text:#14243b;--mute:#4d6686}
+body.snow .logo{background:linear-gradient(90deg,#a86b00,#1a8f5a,#d8455f,#a86b00)!important}
+body.snow #snow i{color:#6fa8dc;text-shadow:0 0 10px #fff}
+body.snow .btn{background:linear-gradient(90deg,#1a8f5a,#e0ac3c)!important;color:#fff!important}
+body.snow .btn.alt,body.snow .chip,body.snow .mini,body.snow .moreBtn.alt{background:rgba(255,255,255,.9)!important;border-color:rgba(40,90,150,.3)!important;color:#245b8a!important}
+body.snow .chip.on,body.snow .moreTab.on{background:#1a8f5a!important;color:#fff!important}
+body.snow .ul-inp,body.snow .moreInp,body.snow .select,body.snow input,body.snow textarea{background:#fff!important;border-color:rgba(40,90,150,.3)!important;color:#14243b!important}
+body.snow .mcard,body.snow #moreCard{background:linear-gradient(160deg,#ffffff,#e9f3ff)!important}
+body.snow #toast,body.snow #xToast{background:rgba(255,255,255,.97)!important;color:#14243b!important}
+body.snow .card .pic{background:#dceaf8!important}
+body.forest{--bg:#06180f;--bg2:#0d2b1c;--panel:rgba(13,43,28,.84);--line:rgba(182,240,106,.3);--gold:#ffd76a;--red:#ff6b6b;--green:#b6f06a;--ice:#d9ffd0;--text:#f2fff2;--mute:#a9cfaa}
+body.forest .logo{background:linear-gradient(90deg,#ffd76a,#b6f06a,#ff6b6b,#ffd76a)!important}
+body.forest .btn{background:linear-gradient(90deg,#b6f06a,#ffd76a)!important;color:#07170c!important}
+body.forest .card .pic{background:#0a2115!important}
+@media(max-width:700px){#themeBtn{left:10px;bottom:10px;padding:9px 12px}}
+</style>
+<script>
+(function(){
+var d=document,b=d.body,NAMES={night:'🌙 Ночь',snow:'❄️ Снег',forest:'🎄 Ёлка'},order=['night','snow','forest'];
+var t='night';try{t=localStorage.getItem('vishTheme')||'night'}catch(e){}
+function apply(v){if(order.indexOf(v)<0)v='night';t=v;b.className='theme-'+v+(v==='snow'?' snow':'')+(v==='forest'?' forest':'');try{localStorage.setItem('vishTheme',v)}catch(e){}if(btn)btn.textContent=NAMES[v]}
+var btn=d.createElement('button');btn.id='themeBtn';d.body.appendChild(btn);
+btn.onclick=function(){apply(order[(order.indexOf(t)+1)%order.length]);try{var e=d.getElementById('toast');if(e){e.textContent='Тема: '+NAMES[t];e.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('on')},1800)}}catch(err){}};
+apply(t);
+})();
+</script>
 </body>
 </html>
