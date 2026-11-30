@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VishList — Новый год 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071426;--bg2:#0d2340;--panel:rgba(11,32,56,.82);--line:rgba(182,240,106,.28);--gold:#ffd76a;--red:#ff5a6e;--green:#57e08a;--ice:#bfe9ff;--text:#f6f0ff;--mute:#a9c6e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% -10%,rgba(87,224,138,.18),transparent 45%),radial-gradient(ellipse at 90% 0,rgba(255,90,110,.16),transparent 40%),radial-gradient(ellipse at 50% 100%,rgba(191,233,255,.12),transparent 50%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E")}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#snow i{position:absolute;top:-30px;color:#fff;opacity:.7;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18px clamp(12px,4vw,32px) 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,4vw,34px);background:linear-gradient(90deg,#ffd76a,#57e08a,#ff5a6e,#ffd76a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.countdown{display:flex;gap:6px;flex-wrap:wrap}
+.cd{background:rgba(11,32,56,.85);border:1px solid var(--line);border-radius:16px;padding:7px 11px;text-align:center;min-width:58px}
+.cd b{display:block;font-family:Unbounded,sans-serif;font-size:18px;color:var(--gold)}
+.cd span{font-size:10px;color:var(--mute)}
+.garland{height:14px;border-radius:999px;background:linear-gradient(90deg,#ff5a6e,#ffd76a,#57e08a,#bfe9ff,#ff5a6e);box-shadow:0 0 22px rgba(255,215,106,.4);margin:6px 0 22px;position:relative;overflow:hidden}
+.garland::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 50%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 30% 50%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 50% 50%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 70% 50%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 90% 50%,#fff9 0 4px,transparent 5px);background-size:20% 100%;animation:blink 1.6s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.hero{text-align:center;padding:8px 0 20px}
+.hero h1{font-family:Unbounded,sans-serif;font-size:clamp(28px,6vw,52px);line-height:1.1;margin:6px 0 8px}
+.hero p{color:var(--mute);max-width:640px;margin:0 auto 18px;font-size:15px}
+.tree{font-size:64px;animation:treeFloat 4s ease-in-out infinite;display:inline-block}
+@keyframes treeFloat{50%{transform:translateY(-10px) rotate(4deg)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;backdrop-filter:blur(10px)}
+.stat b{font-family:Unbounded,sans-serif;font-size:21px;color:var(--gold);display:block}
+.stat span{color:var(--mute);font-size:12px}
+.progress{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#57e08a,#ffd76a);transition:width .4s}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.btn{padding:11px 18px;border:0;border-radius:999px;background:linear-gradient(90deg,#57e08a,#ffd76a);color:#08170e;font-weight:800;font-family:inherit;cursor:pointer;min-height:44px;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(87,224,138,.35)}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ice)}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(11,32,56,.8);color:var(--ice);font-weight:700;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.chip.on{background:#ffd76a;color:#08170e;border-color:transparent}
+select,input{font:inherit;font-size:16px}
+.select{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(11,32,56,.9);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;backdrop-filter:blur(10px);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card .pic{height:170px;background:#0b1d33;display:grid;place-items:center;overflow:hidden;position:relative}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic .ph{font-size:62px;filter:drop-shadow(0 8px 14px #0008)}
+.market{position:absolute;top:9px;left:9px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;background:#2b6cff}
+.market.ozon{background:#005bff}.market.avito{background:#00aaff}.market.other{background:#7a5cff}
+.bought{position:absolute;top:9px;right:9px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#57e08a;color:#08170e}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:15px;line-height:1.3;font-family:Unbounded,sans-serif}
+.price{font-family:Unbounded,sans-serif;font-size:19px;color:var(--gold)}
+.mut{color:var(--mute);font-size:12px}
+.stars{color:var(--gold);letter-spacing:2px}
+.card .foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.mini{padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(7,20,38,.7);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.mini:hover{border-color:var(--gold)}
+.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:24px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,22,.86);backdrop-filter:blur(8px)}
+.modal.on{display:flex}
+.mcard{width:min(540px,100%);max-height:94vh;overflow:auto;background:linear-gradient(160deg,#123355,#081a30);border:2px solid var(--gold);border-radius:28px;padding:20px;box-shadow:0 30px 90px #000c}
+.mcard h2{margin:0 0 4px;font-family:Unbounded,sans-serif;font-size:20px;color:var(--gold)}
+.mcard p{margin:0 0 12px;color:var(--mute);font-size:12px}
+label{display:block;font-weight:800;font-size:12px;color:var(--ice);margin:10px 0 4px}
+.ul-inp{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(7,20,38,.85);color:var(--text);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mx{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mx .btn{flex:1;min-width:140px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:70;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:rgba(11,32,56,.97);font-weight:800;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 38px #000a}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.row{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{height:130px}.toolbar{gap:6px}.chip{padding:8px 11px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}}
+@media print{#snow,.garland,.toolbar,.modal,#toast{display:none!important}body{background:#fff;color:#111}.card,.stat{background:#fff;border-color:#ccc}.price,.stat b{color:#111}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">🍉 VishList 2027</div>
+    <div class="countdown" id="cd"></div>
+  </header>
+  <div class="garland"></div>
+  <div class="hero">
+    <span class="tree">🎄</span>
+    <h1>Вишлист на Новый год 2027</h1>
+    <p>Собери все желаемые подарки в одном месте: из Wildberries, Ozon, Авито или любого другого магазина. Цена, картинка и ссылка — всё рядом.</p>
+    <button class="btn" id="addBtn">➕ Добавить подарок</button>
+    <button class="btn alt" id="randBtn">🎁 Случайный подарок</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <button class="chip on" data-f="all">Все</button>
+    <button class="chip" data-f="want">Хочу</button>
+    <button class="chip" data-f="bought">Куплено</button>
+    <select class="select" id="marketFilter"><option value="">Все магазины</option><option value="wb">Wildberries</option><option value="ozon">Ozon</option><option value="avito">Авито</option><option value="other">Другое</option></select>
+    <select class="select" id="sort"><option value="new">Сначала новые</option><option value="cheap">Сначала дешёвые</option><option value="expensive">Сначала дорогие</option><option value="priority">По приоритету</option></select>
+    <button class="chip" id="exportBtn">⬇ Экспорт</button>
+    <button class="chip" id="importBtn">⬆ Импорт</button>
+    <button class="chip" id="shareBtn">🔗 Поделиться</button>
+    <button class="chip" id="printBtn">🖨 Печать</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Пока нет подарков. Нажми «Добавить подарок» 🎄</div>
+  <p style="text-align:center;color:var(--mute);font-size:12px;margin-top:34px">Сделано с любовью к Новому году 🎄 Все данные хранятся в твоём браузере.</p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mcard">
+    <h2 id="mTitle">➕ Новый подарок</h2>
+    <p>Можно вставить ссылку на товар и ссылку на картинку — или загрузить фото с устройства.</p>
+    <label>Название подарка</label>
+    <input class="ul-inp" id="fName" maxlength="80" placeholder="Например: игровая мышь">
+    <div class="row">
+      <div><label>Цена, ₽</label><input class="ul-inp" id="fPrice" type="number" min="0" max="100000000" placeholder="4990"></div>
+      <div><label>Магазин</label><select class="ul-inp" id="fMarket"><option value="wb">Wildberries</option><option value="ozon">Ozon</option><option value="avito">Авито</option><option value="other">Другое</option></select></div>
+    </div>
+    <label>Ссылка на товар</label>
+    <input class="ul-inp" id="fUrl" type="url" placeholder="https://...">
+    <label>Ссылка на картинку товара (необязательно)</label>
+    <input class="ul-inp" id="fImg" type="url" placeholder="https://...">
+    <label>Или загрузи картинку с устройства</label>
+    <input class="ul-inp" id="fFile" type="file" accept="image/*">
+    <div class="row">
+      <div><label>Приоритет</label><select class="ul-inp" id="fPrio"><option value="3">⭐⭐⭐ Очень хочу</option><option value="2" selected>⭐⭐ Хочу</option><option value="1">⭐ Cuando-нибудь</option></select></div>
+      <div><label>Заметка</label><input class="ul-inp" id="fNote" maxlength="60" placeholder="Цвет, размер..."></div>
+    </div>
+    <div class="mx">
+      <button class="btn" id="mSave">💾 Сохранить</button>
+      <button class="btn alt" id="mCancel">Отмена</button>
+      <button class="btn alt" id="mDelete" hidden>🗑 Удалить</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+var d=document,KEY='vishlist2027',items=[],filter='all',edit=null,tt;
+function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}if(!Array.isArray(items))items=[];
+ if(!localStorage.getItem(KEY)&&!items.length){items=[
+  {id:'demo1',name:'Ёлочные игрушки набор',price:1290,market:'wb',url:'https://www.wildberries.ru/',img:'',prio:3,note:'Бабушка Зина одобряет',bought:false,ts:Date.now()-3000},
+  {id:'demo2',name:'Книга «Новогодние истории»',price:890,market:'ozon',url:'https://www.ozon.ru/',img:'',prio:2,note:'Для вечера у ёлки',bought:false,ts:Date.now()-2000},
+  {id:'demo3',name:'Гирлянда на балкон',price:650,market:'avito',url:'https://www.avito.ru/',img:'',prio:1,note:'Мерцающая',bought:true,ts:Date.now()-1000}
+ ];save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast('Место в браузере закончилось')}}
+function toast(t){var e=d.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2400)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+function marketName(m){return {wb:'Wildberries',ozon:'Ozon',avito:'Авито',other:'Магазин'}[m]||'Магазин'}
+function marketEmoji(m){return {wb:'🩷',ozon:'💙',avito:'🩵',other:'🎁'}[m]||'🎁'}
+function detect(u){u=String(u).toLowerCase();if(u.indexOf('wildberries')>=0||u.indexOf('wb.ru')>=0)return 'wb';if(u.indexOf('ozon')>=0)return 'ozon';if(u.indexOf('avito')>=0)return 'avito';return 'other'}
+function cd(){var t=new Date('2027-01-01T00:00:00+03:00')-Date.now();if(t<0)t=0;var s=Math.floor(t/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;d.getElementById('cd').innerHTML=[['Дней',dd],['Часов',hh],['Минут',mm],['Секунд',ss]].map(function(x){return '<div class="cd"><b>'+String(x[1]).padStart(2,'0')+'</b><span>'+x[0]+'</span></div>'}).join('')}
+function snow(){var box=d.getElementById('snow'),n=window.innerWidth<700?24:45;for(var i=0;i<n;i++){var s=d.createElement('i');s.textContent=['❄','❅','✦'][i%3];s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*16)+'px';s.style.animationDuration=(9+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(s)}}
+function stats(){var total=items.reduce(function(a,x){return a+(+x.price||0)},0),bought=items.filter(function(x){return x.bought}).length,need=total-items.filter(function(x){return x.bought}).reduce(function(a,x){return a+(+x.price||0)},0),pct=items.length?Math.round(bought/items.length*100):0;
+ d.getElementById('stats').innerHTML='<div class="stat"><b>'+items.length+'</b><span>подарков в списке</span></div><div class="stat"><b>'+money(total)+'</b><span>общая сумма</span></div><div class="stat"><b>'+bought+'</b><span>уже куплено <div class="progress"><i style="width:'+pct+'%"></i></div></span></div><div class="stat"><b>'+money(need)+'</b><span>осталось собрать</span></div>'}
+function render(){
+ var list=items.slice();
+ if(filter==='want')list=list.filter(function(x){return !x.bought});
+ if(filter==='bought')list=list.filter(function(x){return x.bought});
+ var m=d.getElementById('marketFilter').value;if(m)list=list.filter(function(x){return x.market===m});
+ var sort=d.getElementById('sort').value;
+ if(sort==='cheap')list.sort(function(a,b){return a.price-b.price});
+ if(sort==='expensive')list.sort(function(a,b){return b.price-a.price});
+ if(sort==='priority')list.sort(function(a,b){return b.prio-a.prio||a.price-b.price});
+ if(sort==='new')list.sort(function(a,b){return b.ts-a.ts});
+ d.getElementById('empty').hidden=list.length>0;
+ d.getElementById('grid').innerHTML=list.map(function(x){
+  var pic=x.img?'<img src="'+esc(x.img)+'" alt="">':'<span class="ph">'+marketEmoji(x.market)+'</span>';
+  var stars='';for(var i=0;i<3;i++)stars+=(i<x.prio?'⭐':'☆');
+  return '<article class="card"><div class="pic">'+pic+'<span class="market '+esc(x.market)+'">'+marketName(x.market)+'</span>'+(x.bought?'<span class="bought">✓ Куплено</span>':'')+'</div><div class="body"><h3>'+esc(x.name)+'</h3><div class="price">'+money(x.price)+'</div><div class="stars">'+stars+'</div>'+(x.note?'<div class="mut">'+esc(x.note)+'</div>':'')+'<div class="foot">'+(x.url?'<a class="mini" href="'+esc(x.url)+'" target="_blank" rel="noopener">🔗 Товар</a>':'')+'<button class="mini" data-act="buy" data-id="'+esc(x.id)+'">'+(x.bought?'↩ Вернуть':'✓ Куплено')+'</button><button class="mini" data-act="edit" data-id="'+esc(x.id)+'">✏️</button><button class="mini" data-act="del" data-id="'+esc(x.id)+'">🗑</button></div></div></article>'
+ }).join('');
+ stats();
+}
+function byId(id){for(var i=0;i<items.length;i++)if(items[i].id===id)return items[i];return null}
+function openModal(x){
+ edit=x||null;var f=d.getElementById('fName'),p=d.getElementById('fPrice'),u=d.getElementById('fUrl'),im=d.getElementById('fImg'),mk=d.getElementById('fMarket'),pr=d.getElementById('fPrio'),nt=d.getElementById('fNote'),file=d.getElementById('fFile');
+ if(x){d.getElementById('mTitle').textContent='✏️ Редактировать';f.value=x.name;p.value=x.price;u.value=x.url||'';im.value=x.img&&x.img.indexOf('data:')!==0?x.img:'';mk.value=x.market;pr.value=x.prio;nt.value=x.note||'';d.getElementById('mDelete').hidden=false;file.value=''}
+ else{d.getElementById('mTitle').textContent='➕ Новый подарок';f.value='';p.value='';u.value='';im.value='';mk.value='wb';pr.value='2';nt.value='';d.getElementById('mDelete').hidden=true;file.value=''}
+ d.getElementById('modal').classList.add('on');setTimeout(function(){f.focus()},50)
+}
+function closeModal(){d.getElementById('modal').classList.remove('on')}
+function resizeImage(file,cb){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var max=520,sc=Math.min(1,max/Math.max(img.width,img.height)),c=d.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};img.src=r.result};r.readAsDataURL(file)}
+d.getElementById('addBtn').onclick=function(){openModal(null)};
+d.getElementById('mCancel').onclick=closeModal;
+d.getElementById('modal').onclick=function(e){if(e.target===d.getElementById('modal'))closeModal()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+d.getElementById('mSave').onclick=function(){
+ var name=d.getElementById('fName').value.trim();if(!name){toast('Напиши название');return}
+ var price=Math.max(0,Number(d.getElementById('fPrice').value)||0),url=d.getElementById('fUrl').value.trim(),img=d.getElementById('fImg').value.trim(),mk=d.getElementById('fMarket').value||detect(url),prio=Number(d.getElementById('fPrio').value)||2,note=d.getElementById('fNote').value.trim();
+ var item={id:edit?edit.id:'g'+Date.now().toString(36),name:name,price:price,market:mk,url:url,img:img,prio:prio,note:note,bought:edit?edit.bought:false,ts:edit?edit.ts:Date.now()};
+ function done(data){item.img=data||img;if(edit){for(var i=0;i<items.length;i++)if(items[i].id===edit.id)items[i]=item}else items.unshift(item);save();closeModal();render();toast('Сохранено 🎄')}
+ var file=d.getElementById('fFile').files[0];if(file)resizeImage(file,done);else done(null)
+};
+d.getElementById('mDelete').onclick=function(){if(!edit)return;if(!confirm('Удалить подарок?'))return;items=items.filter(function(x){return x.id!==edit.id});save();closeModal();render();toast('Удалено')};
+d.getElementById('grid').onclick=function(e){var b=e.target.closest?e.target.closest('[data-act]'):null;if(!b)return;var x=byId(b.dataset.id);if(!x)return;
+ if(b.dataset.act==='buy'){x.bought=!x.bought;save();render();toast(x.bought?'🎁 Отмечено как купленное':'↩ Возвращено в желания')}
+ if(b.dataset.act==='edit')openModal(x);
+ if(b.dataset.act==='del'){if(confirm('Удалить «'+x.name+'»?')){items=items.filter(function(y){return y.id!==x.id});save();render();toast('Удалено')}}
+};
+d.querySelector('.toolbar').onclick=function(e){var b=e.target.closest?e.target.closest('[data-f]'):null;if(!b)return;filter=b.dataset.f;[].forEach.call(d.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===b)});render()};
+d.getElementById('marketFilter').onchange=render;
+d.getElementById('sort').onchange=render;
+d.getElementById('randBtn').onclick=function(){var list=items.filter(function(x){return !x.bought});if(!list.length){toast('Все подарки уже куплены 🎉');return}var x=list[Math.floor(Math.random()*list.length)];toast('🎲 '+x.name+' — '+money(x.price))};
+d.getElementById('exportBtn').onclick=function(){var blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=d.createElement('a');a.href=URL.createObjectURL(blob);a.download='vishlist-2027.json';a.click();toast('Файл скачан')};
+d.getElementById('importBtn').onclick=function(){var inp=d.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;items=a;save();render();toast('Список загружен')}catch(e){toast('Не получилось прочитать файл')}};r.readAsText(f)};inp.click()};
+d.getElementById('shareBtn').onclick=function(){var code=btoa(encodeURIComponent(JSON.stringify(items))),u=location.origin+location.pathname+'?list='+encodeURIComponent(code);if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Ссылка скопирована 🔗')}).catch(function(){prompt('Ссылка:',u)});else prompt('Ссылка:',u)};
+d.getElementById('printBtn').onclick=function(){window.print()};
+try{var p=new URLSearchParams(location.search).get('list');if(p){var a=JSON.parse(decodeURIComponent(atob(p)));if(Array.isArray(a)){items=a;save()}}}catch(e){}
+load();snow();cd();setInterval(cd,1000);render();
+})();
+</script>
+</body>
+</html>
