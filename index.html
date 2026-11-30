@@ -188,5 +188,92 @@ try{var q=new URLSearchParams(location.search).get('list');if(q){var a=JSON.pars
 load();snow();cd();setInterval(cd,1000);render();
 })();
 </script>
+<style id="vishExtraSkin">
+#moreBtn{position:fixed;right:16px;bottom:16px;z-index:74;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(11,32,56,.95);color:var(--gold);font-size:22px;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+#moreModal{position:fixed;inset:0;z-index:84;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,22,.88);backdrop-filter:blur(8px)}
+#moreModal.on{display:flex}
+#moreCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#123355,#081a30);border:2px solid var(--gold);border-radius:28px;padding:20px;color:var(--text)}
+#moreCard h3{margin:0 0 4px;color:var(--gold);font-family:Unbounded,sans-serif;font-size:19px}
+#moreTabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.moreTab{flex:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(7,20,38,.8);color:var(--ice);font:700 12px Manrope,sans-serif;cursor:pointer}
+.moreTab.on{background:var(--gold);color:#08170e;border-color:transparent}
+.morePane{display:none}.morePane.on{display:block}
+.moreBox{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.moreBox b{color:var(--gold)}
+.moreInp{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(7,20,38,.85);color:var(--text);font:inherit;margin:6px 0}
+.moreBtn{padding:10px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,#57e08a,#ffd76a);color:#08170e;font-weight:800;cursor:pointer;margin:4px 5px 0 0}
+.moreBtn.alt{background:transparent;border:1px solid var(--line);color:var(--ice)}
+.xcat{position:absolute;bottom:8px;right:8px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(255,215,106,.9);color:#08170e;cursor:pointer}
+.xnote{font-size:11px;color:var(--gold);padding:0 12px 8px}
+.xmini{padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(7,20,38,.7);color:var(--ice);font-size:11px;cursor:pointer}
+#xToast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,20px);z-index:85;padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:rgba(11,32,56,.97);font-weight:800;opacity:0;pointer-events:none;transition:.25s}
+#xToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#moreBtn{right:10px;bottom:10px;width:46px;height:46px}}
+</style>
+<script>
+(function(){
+var d=document,XK='vishExtra',x={cats:{},comments:{},nickname:'',eventDate:'2027-01-01',notify:false,hideBought:false,notified:''};
+try{x=Object.assign(x,JSON.parse(localStorage.getItem(XK)||'{}'))}catch(e){}
+function xs(){try{localStorage.setItem(XK,JSON.stringify(x))}catch(e){}}
+function db(){try{return JSON.parse(localStorage.getItem('vishlist2027')||'{}')}catch(e){return {}}}
+function dbSet(o){try{localStorage.setItem('vishlist2027',JSON.stringify(o))}catch(e){}}
+var xt;function xtst(t){var e=d.getElementById('xToast');if(!e){e=d.createElement('div');e.id='xToast';d.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(xt);xt=setTimeout(function(){e.classList.remove('on')},2200)}
+var btn=d.createElement('button');btn.id='moreBtn';btn.textContent='⚙️';btn.title='Ещё возможности';d.body.appendChild(btn);
+var m=d.createElement('div');m.id='moreModal';m.innerHTML='<div id="moreCard"><h3>⚙️ Ещё возможности</h3><div id="moreTabs"><button class="moreTab on" data-p="set">🔔 Настройки</button><button class="moreTab" data-p="fr">👥 Друзья</button><button class="moreTab" data-p="ev">📅 Событие</button></div><div id="morePanes"><div class="morePane on" data-p="set"></div><div class="morePane" data-p="fr"></div><div class="morePane" data-p="ev"></div></div></div>';d.body.appendChild(m);
+var curP='set';
+function renderMore(){
+ var set=d.querySelector('.morePane[data-p="set"]');
+ set.innerHTML='<div class="moreBox"><b>Профиль</b><input class="moreInp" id="xNick" maxlength="24" placeholder="Твой ник" value="'+esc(x.nickname)+'"><button class="moreBtn" id="xNickSave">Сохранить ник</button></div>'+
+ '<div class="moreBox"><b>Уведомления</b><div class="small" style="color:var(--mute);font-size:12px">Напомним за 7 дней до события, пока сайт открыт.</div><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="xNotify" '+(x.notify?'checked':'')+' style="width:20px;height:20px"> Включить напоминания</label></div>'+
+ '<div class="moreBox"><b>Поделиться безопасно</b><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="xHide" '+(x.hideBought?'checked':'')+' style="width:20px;height:20px"> Скрыть купленные подарки в ссылке</label><button class="moreBtn alt" id="xShareSafe">🔗 Ссылка</button></div>'+
+ '<div class="moreBox"><b>Категории и комментарии</b><div style="color:var(--mute);font-size:12px">На карточках появились бейджи категории (клик — сменить) и кнопки 💬 для комментариев к броням.</div></div>';
+ var fr=d.querySelector('.morePane[data-p="fr"]'),D=db(),friends=(D.friends||[]);
+ fr.innerHTML='<div class="moreBox"><b>Добавить друга</b><input class="moreInp" id="xFrName" maxlength="24" placeholder="Имя друга"><button class="moreBtn" id="xFrAdd">＋ Добавить</button><button class="moreBtn alt" id="xFrLink">🔗 Взять список по ссылке</button></div>'+
+ '<div class="moreBox">'+(friends.length?friends.map(function(f){return '<div class="rowline" style="border-bottom:1px solid rgba(255,255,255,.08)"><span>👤 '+esc(f.name)+' · '+(f.items||[]).length+' подарков</span><button class="xmini" data-fr="'+esc(f.id)+'">'+(f.followed?'✓ Вы подписаны':'＋ Подписаться')+'</button></div>'}).join(''):'<div style="color:var(--mute);font-size:12px">Друзей пока нет.</div>')+'</div>';
+ var evp=d.querySelector('.morePane[data-p="ev"]');
+ evp.innerHTML='<div class="moreBox"><b>Дата события</b><input class="moreInp" id="xDate" type="date" value="'+esc(x.eventDate)+'"><div id="xCount" style="font-family:Unbounded,sans-serif;font-size:22px;color:var(--gold);margin-top:8px"></div><button class="moreBtn" id="xDateSave">Сохранить дату</button></div>';
+ countEvent();
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function countEvent(){var el=d.getElementById('xCount');if(!el)return;var t=new Date(x.eventDate+'T00:00:00+03:00')-Date.now();if(!isFinite(t)){el.textContent='—';return}if(t<0)t=0;el.textContent=Math.floor(t/86400000)+' дн. до-events 🎉'}
+function openMore(){m.classList.add('on');renderMore()}
+function closeMore(){m.classList.remove('on')}
+btn.onclick=openMore;
+m.onclick=function(e){if(e.target===m)closeMore()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMore()});
+d.getElementById('moreTabs').onclick=function(e){var b=e.target.closest?e.target.closest('.moreTab'):null;if(!b)return;curP=b.dataset.p;[].forEach.call(d.querySelectorAll('.moreTab'),function(t){t.classList.toggle('on',t===b)});[].forEach.call(d.querySelectorAll('.morePane'),function(p){p.classList.toggle('on',p.dataset.p===curP)});renderMore()};
+function bindSet(){
+ var nb=d.getElementById('xNickSave');if(nb)nb.onclick=function(){x.nickname=d.getElementById('xNick').value.trim();xs();xtst('Ник сохранён')};
+ var nt=d.getElementById('xNotify');if(nt)nt.onchange=function(){x.notify=nt.checked;if(x.notify&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(function(p){if(p!=='granted'){x.notify=false;xs();renderMore();xtst('Разрешение не получено')}});xs();xtst(x.notify?'Напоминания включены':'Выключены')};
+ var hb=d.getElementById('xHide');if(hb)hb.onchange=function(){x.hideBought=hb.checked;xs()};
+ var sh=d.getElementById('xShareSafe');if(sh)sh.onclick=function(){var D=db(),L=(D.lists||[]).filter(function(l){return l.id===D.active})[0];if(!L){xtst('Нет списка');return}var c=JSON.parse(JSON.stringify(L));if(x.hideBought)c.items=c.items.filter(function(i){return !i.bought});var code=btoa(encodeURIComponent(JSON.stringify(c))),u=location.origin+location.pathname+'?list='+encodeURIComponent(code);if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){xtst('Ссылка скопирована 🔗')}).catch(function(){prompt('Ссылка:',u)});else prompt('Ссылка:',u)};
+ var ds=d.getElementById('xDateSave');if(ds)ds.onclick=function(){var v=d.getElementById('xDate').value;if(v){x.eventDate=v;xs();countEvent();xtst('Дата сохранена')}};
+ var fa=d.getElementById('xFrAdd');if(fa)fa.onclick=function(){var n=d.getElementById('xFrName').value.trim();if(!n)return;var D=db();D.friends=D.friends||[];D.friends.push({id:'f'+Date.now().toString(36),name:n,items:[],followed:false});dbSet(D);renderMore();xtst('Друг добавлен')};
+ var fl=d.getElementById('xFrLink');if(fl)fl.onclick=function(){var l=prompt('Вставь ссылку друга');if(!l)return;var mm=String(l).match(/list=([^&]+)/);if(!mm){xtst('Не похоже на ссылку');return}try{var a=JSON.parse(decodeURIComponent(atob(decodeURIComponent(mm[1])))),D=db();D.friends=D.friends||[];D.friends.push({id:'f'+Date.now().toString(36),name:a.name||'Друг',items:a.items||[],followed:true});dbSet(D);renderMore();xtst('Список друга добавлен')}catch(e){xtst('Не получилось прочитать')}};
+ [].forEach.call(d.querySelectorAll('[data-fr]'),function(b){b.onclick=function(){var D=db();D.friends.forEach(function(f){if(f.id===b.dataset.fr)f.followed=!f.followed});dbSet(D);renderMore()}});
+}
+// decorate cards
+var CATS=['','Дом','Техника','Детям','Бабушке','Спорт','Другое'];
+function decorate(){
+ var cards=d.querySelectorAll('#grid .card,[id^="v-"] .card');
+ [].forEach.call(cards,function(c){
+  if(c.dataset.xDone)return;
+  var btn=c.querySelector('[data-id]');if(!btn)return;var id=btn.dataset.id;c.dataset.xDone='1';
+  var tag=d.createElement('span');tag.className='xcat';function label(){tag.textContent=x.cats[id]||'＋ категория'}
+  label();tag.onclick=function(e){e.stopPropagation();var i=CATS.indexOf(x.cats[id]||'');x.cats[id]=CATS[(i+1)%CATS.length];label();xs();xtst('Категория: '+(x.cats[id]||'снята'))};c.appendChild(tag);
+  if(x.comments[id]){var nt=d.createElement('div');nt.className='xnote';nt.textContent='💬 '+x.comments[id];c.querySelector('.body').appendChild(nt)}
+  var cm=d.createElement('button');cm.className='xmini';cm.textContent='💬';cm.style.marginTop='6px';cm.onclick=function(e){e.stopPropagation();var v=prompt('Комментарий к подарку',x.comments[id]||'');if(v===null)return;x.comments[id]=v.trim();if(!v.trim())delete x.comments[id];xs();location.reload()};c.querySelector('.foot').appendChild(cm);
+  var cp=d.createElement('button');cp.className='xmini';cp.textContent='⧉';cp.style.marginTop='6px';cp.title='Копировать в другой список';cp.onclick=function(e){e.stopPropagation();var D=db(),src=null;for(var i=0;i<D.lists.length;i++)for(var j=0;j<D.lists[i].items.length;j++)if(D.lists[i].items[j].id===id)src=D.lists[i].items[j];if(!src){xtst('Не найден');return}var names=D.lists.map(function(l){return l.name}).join(' / '),target=prompt('В какой список скопировать?\n'+names,D.lists[0].name);if(!target)return;var L=D.lists.filter(function(l){return l.name===target})[0]||D.lists[0];var n=JSON.parse(JSON.stringify(src));n.id='g'+Date.now().toString(36);n.ts=Date.now();n.bought=false;n.reserved=false;L.items.unshift(n);dbSet(D);xtst('Скопировано в «'+L.name+'»');setTimeout(function(){location.reload()},500)};c.querySelector('.foot').appendChild(cp);
+ });
+}
+new MutationObserver(decorate).observe(d.body,{childList:true,subtree:true});
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#moreBtn'))return;},true);
+function notifyCheck(){if(!x.notify||!('Notification' in window)||Notification.permission!=='granted')return;var t=new Date(x.eventDate+'T00:00:00+03:00')-Date.now(),days=Math.ceil(t/86400000),today=new Date().toISOString().slice(0,10);if(days>=0&&days<=7&&x.notified!==today){x.notified=today;xs();try{new Notification('🎄 VishList 2027',{body:'До события осталось '+days+' дн. Проверь вишлист!'})}catch(e){}}}
+setInterval(notifyCheck,60000);setInterval(countEvent,1000);
+// rebind settings after each modal render
+var oldRender=renderMore;renderMore=function(){oldRender();bindSet()};
+renderMore();bindSet();decorate();
+})();
+</script>
 </body>
 </html>
